@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartik Pal — Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f2efe6;
+    --ink:#141310;
+    --mute:#6b675c;
+    --rule:rgba(20,19,16,.28);
+    --acid:#d8ff2e;
+    --bar:64px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Archivo",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom));
+    cursor:none;
+  }
+  @media (min-width:900px){ body{padding-bottom:0} }
+  @media (hover:none), (max-width:899px){ body{cursor:auto} }
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  .serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+
+  /* grain + halftone */
+  body:after{
+    content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.30'/></svg>");
+    mix-blend-mode:multiply;
+  }
+  .halftone{
+    background-image:radial-gradient(circle at center, rgba(20,19,16,.55) 1px, transparent 1.4px);
+    background-size:6px 6px;
+  }
+
+  /* custom cursor */
+  .cur{position:fixed;top:0;left:0;z-index:95;pointer-events:none;mix-blend-mode:difference}
+  .cur .dot{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+  .cur .ring{
+    position:absolute;transform:translate(-50%,-50%);
+    width:54px;height:54px;border:1px solid #fff;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.12em;color:#fff;
+    opacity:0;transition:opacity .2s ease, width .2s ease, height .2s ease;
+  }
+  .cur.on .ring{opacity:1}
+  @media (hover:none), (max-width:899px){ .cur{display:none} }
+
+  /* shell */
+  .wrap{padding:0 clamp(16px,3.4vw,46px)}
+  header.top{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--rule)}
+  header.top .row{display:flex;justify-content:space-between;align-items:center;gap:16px;height:46px}
+  header.top nav{display:flex;gap:22px}
+  header.top nav a{position:relative}
+  header.top nav a:after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--ink);transition:width .25s ease}
+  header.top nav a:hover:after{width:100%}
+  header.top .row{white-space:nowrap}
+  header.top .row span,header.top .row a{overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:820px){
+    header.top nav{display:none}
+    header.top .mono{font-size:9px;letter-spacing:.1em}
+    header.top .row{height:40px}
+  }
+
+  /* hero */
+  .hero{padding:clamp(20px,2.6vw,36px) 0 0}
+  .hero .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1.4vw,22px);align-items:start}
+  .kicker{grid-column:1/5;display:flex;align-items:center;gap:10px;color:var(--mute);padding-top:10px}
+  .kicker i{width:9px;height:9px;background:var(--acid);display:block;border:1px solid var(--ink)}
+  .hero .side{grid-column:9/13;padding-top:6px}
+  .hero .side p{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:#33312b;max-width:34ch}
+  .hero .side .avail{display:flex;justify-content:space-between;border-top:1px solid var(--rule);padding-top:8px;color:var(--mute)}
+  h1{
+    grid-column:1/13;margin:0;
+    font-weight:800;letter-spacing:-.045em;line-height:.80;
+    font-size:clamp(56px,11.9vw,190px);
+    text-transform:uppercase;
+  }
+  h1{white-space:nowrap}
+  h1 span{display:inline-block}
+  h1 span:nth-child(2){margin-left:.1em}
+  h1 .thin{font-weight:400;letter-spacing:-.03em}
+  .hero .statement{
+    grid-column:1/9;margin:clamp(24px,3.4vw,56px) 0 0;
+    font-size:clamp(17px,1.9vw,26px);line-height:1.28;font-weight:500;letter-spacing:-.015em;max-width:30ch;
+  }
+  .hero .statement mark{background:var(--acid);color:var(--ink);padding:0 .12em;box-decoration-break:clone}
+  .hero .seal{grid-column:10/13;justify-self:end;align-self:end;text-align:right}
+  .hero .seal .num{font-size:clamp(30px,3.4vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1}
+  .hero .seal .mono{color:var(--mute)}
+  .hero .year{
+    grid-column:9/13;justify-self:end;margin-top:clamp(10px,1.6vw,22px);
+    font-size:clamp(56px,8vw,124px);font-weight:800;letter-spacing:-.05em;line-height:.8;
+    color:transparent;-webkit-text-stroke:1px rgba(20,19,16,.55);
+  }
+  .hero .bottom-rule{margin-top:clamp(18px,2.6vw,34px);border-top:1px solid var(--ink);display:flex;justify-content:space-between;padding:6px 0 0;color:var(--mute)}
+  @media (max-width:860px){
+    .hero .grid{display:block}
+    .hero .year{display:none}
+    .kicker{padding-top:0;margin-bottom:14px}
+    h1{font-size:clamp(62px,19.5vw,150px);line-height:.84;letter-spacing:-.05em;white-space:normal}
+    h1 span{display:block}
+    h1 span:nth-child(2){margin-left:0}
+    .hero .side{margin-top:18px}
+    .hero .statement{max-width:none;margin-top:18px}
+    .hero .seal{display:none}
+  }
+  /* section furniture */
+  section{padding:clamp(36px,4.6vw,64px) 0 0}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid var(--ink);padding-top:7px;margin-bottom:clamp(18px,2.6vw,34px);color:var(--mute)}
+  .head b{color:var(--ink);font-weight:600;letter-spacing:-.01em;font-size:12px}
+  h2{font-size:clamp(30px,5.4vw,74px);line-height:.92;letter-spacing:-.04em;font-weight:800;text-transform:uppercase;margin:0 0 clamp(20px,3vw,38px);max-width:14ch}
+
+  /* services: a printed price table */
+  table{width:100%;border-collapse:collapse}
+  thead th{text-align:left;font-weight:400;color:var(--mute);border-bottom:1px solid var(--ink);padding:0 0 7px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-family:"JetBrains Mono",monospace}
+  tbody td{border-bottom:1px solid var(--rule);padding:clamp(12px,1.6vw,20px) 12px clamp(12px,1.6vw,20px) 0;vertical-align:top}
+  tbody tr:hover td{background:rgba(216,255,46,.28)}
+  td.n{width:44px;color:var(--mute);font-family:"JetBrains Mono",monospace;font-size:11px}
+  td.name{font-size:clamp(19px,2.1vw,27px);font-weight:600;letter-spacing:-.02em;width:22%}
+  td.desc{font-size:13px;line-height:1.5;color:#3a382f;width:auto}
+  td.price{text-align:right;font-size:clamp(19px,2.1vw,27px);font-weight:700;letter-spacing:-.03em;white-space:nowrap;width:1%}
+  td.price small{display:block;font-size:10px;font-weight:400;letter-spacing:.12em;color:var(--mute);font-family:"JetBrains Mono",monospace;margin-top:4px}
+  .tnote{display:flex;justify-content:space-between;gap:20px;margin-top:12px;color:var(--mute);flex-wrap:wrap}
+  .head span:nth-child(3){white-space:nowrap}
+  @media (max-width:760px){
+    .head span:nth-child(3){display:none}
+    .bottom-rule{font-size:9px;gap:10px}
+    .bottom-rule span:last-child{display:none}
+    .bottom-rule span{white-space:nowrap}
+    thead{display:none}
+    tbody tr{display:grid;grid-template-columns:34px 1fr auto;gap:0 10px;border-bottom:1px solid var(--rule);padding:14px 0}
+    tbody td{border:0;padding:0}
+    td.n{grid-row:1;align-self:start;padding-top:4px}
+    td.name{grid-column:2;width:auto;font-size:20px}
+    td.price{grid-column:3;grid-row:1;text-align:right;font-size:20px}
+    td.desc{grid-column:2/4;margin-top:6px;font-size:12.5px}
+  }
+
+  /* work list */
+  .item{display:grid;grid-template-columns:52px 1fr 240px 80px;gap:18px;align-items:baseline;padding:clamp(14px,1.8vw,22px) 0;border-top:1px solid var(--rule);position:relative}
+  .item:last-of-type{border-bottom:1px solid var(--rule)}
+  .item .idx{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mute)}
+  .item h3{margin:0;font-size:clamp(20px,2.4vw,32px);font-weight:600;letter-spacing:-.025em;line-height:1.05}
+  .item h3 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+  .item .stack{font-size:12.5px;line-height:1.5;color:var(--mute)}
+  .item .yr{text-align:right;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mute)}
+  .item:hover{background:linear-gradient(90deg,var(--acid),rgba(216,255,46,0) 78%)}
+  @media (max-width:820px){
+    .item{grid-template-columns:32px 1fr;gap:4px 12px;padding:16px 0}
+    .item .stack{grid-column:2}
+    .item .yr{grid-column:2;text-align:left}
+  }
+
+  /* quote band */
+  .band{margin:clamp(46px,6vw,86px) 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:clamp(20px,3vw,40px) 0;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+  .band p{margin:0;font-size:clamp(21px,3.2vw,44px);line-height:1.1;letter-spacing:-.025em;font-weight:500;max-width:26ch}
+  .band .dots{width:clamp(90px,12vw,150px);height:clamp(70px,9vw,110px)}
+  @media (max-width:700px){ .band{grid-template-columns:1fr} .band .dots{display:none} }
+
+  /* contact */
+  .contact{padding-bottom:clamp(50px,6vw,90px)}
+  .contact h2{font-size:clamp(48px,12vw,168px);line-height:.84;letter-spacing:-.05em;max-width:none}
+  .contact h2 span{display:block}
+  .contact h2 span:last-child{padding-left:clamp(0px,12vw,240px)}
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--rule);padding-top:14px}
+  .cgrid a{display:block;font-size:clamp(15px,1.7vw,20px);padding:9px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px}
+  .cgrid a:hover{background:var(--acid)}
+  .cgrid .mono{color:var(--mute)}
+  @media (max-width:700px){ .cgrid{grid-template-columns:1fr} .contact h2 span:last-child{padding-left:0} }
+
+  footer{border-top:1px solid var(--ink);padding:10px 0 18px;display:flex;justify-content:space-between;gap:14px;color:var(--mute);flex-wrap:wrap}
+
+  /* phone bar */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--ink)}
+  .bar a{flex:1;display:flex;align-items:center;justify-content:center;height:46px;border-radius:999px;font-size:13.5px;font-weight:600}
+  .bar a.primary{background:var(--ink);color:var(--paper)}
+  .bar a.ghost{border:1px solid var(--ink)}
+  @media (max-width:900px){ .bar{display:flex} }
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){ .rv{opacity:1;transform:none;transition:none} }
+</style>
+</head>
+<body>
+<div class="cur" id="cur"><div class="ring">OPEN</div><div class="dot"></div></div>
+
+<header class="top">
+  <div class="wrap"><div class="row">
+    <span class="mono">Kartik Pal — Web developer</span>
+    <nav class="mono"><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+    <span class="mono">Gwalior, IN · 2026</span>
+  </div></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="grid">
+        <div class="kicker mono"><i></i> Portfolio № 01 — open for work</div>
+        <div class="side">
+          <p>Final-year Information Technology at IIIT Gwalior. SDE intern at Inforida. I take small, well-defined web projects at a fixed price.</p>
+          <div class="avail mono"><span>Availability</span><span>Jan 2027 — 2 slots</span></div>
+        </div>
+        <h1 class="rv"><span>Kartik</span><span>Pal</span></h1>
+        <p class="statement rv">I build fast, clean websites for small businesses. <mark>One price</mark>, agreed in writing before I start, and a page that loads on a phone in under a second.</p>
+        <div class="year" aria-hidden="true">2026</div>
+        <div class="seal rv">
+          <div class="num">35+</div>
+          <div class="mono">PRs merged<br>in production</div>
+        </div>
+      </div>
+      <div class="bottom-rule mono">
+        <span>Design &amp; build — landing pages, backends, fixes</span>
+        <span>Scroll ↓</span>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="head mono"><b>01 — Services</b><span>Fixed price, whole job</span><span>Page 01 / 04</span></div>
+      <h2>Three things,<br>one price each</h2>
+      <table>
+        <thead><tr><th>№</th><th>Service</th><th>What it covers</th><th style="text-align:right">Price</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="n">01</td>
+            <td class="name">Landing page</td>
+            <td class="desc">A single page that makes people call, message or visit. Designed for a phone screen first, with WhatsApp, call and directions wired in, and the title and description set up for Google. One round of changes included.</td>
+            <td class="price">₹3,800<small>whole job</small></td>
+          </tr>
+          <tr>
+            <td class="n">02</td>
+            <td class="name">Backend</td>
+            <td class="desc">The part behind a site that stores and serves data. A REST API in Python with Flask or FastAPI, a database connected, forms that save, logins and an admin view, deployed with notes so you can hand it to anyone.</td>
+            <td class="price">₹4,600<small>whole job</small></td>
+          </tr>
+          <tr>
+            <td class="n">03</td>
+            <td class="name">Bug fixes</td>
+            <td class="desc">Something on your site or app is broken and you need it working. I find the actual cause, fix it, check it on a phone and send a short note on what was wrong. Small extras bundled in where they fit.</td>
+            <td class="price">₹2,900<small>whole job</small></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tnote mono"><span>Domain and hosting paid by you, directly to the provider.</span><span>Scope agreed in writing first.</span></div>
+    </section>
+
+    <div class="band">
+      <p>“Real projects, real numbers. No invented clients, no made-up logos.”</p>
+      <div class="dots halftone" aria-hidden="true"></div>
+    </div>
+
+    <section id="work">
+      <div class="head mono"><b>02 — Selected work</b><span>Shipped, not mockups</span><span>Page 02 / 04</span></div>
+      <div class="items">
+        <a class="item" href="https://github.com/An-Orchids-whisper" target="_blank" rel="noopener">
+          <span class="idx">01</span>
+          <h3>Nucleus — <em>Inforida</em></h3>
+          <span class="stack">React, Node, admin dashboards. Features, fixes and speed work across production; 35+ pull requests merged.</span>
+          <span class="yr">2026</span>
+        </a>
+        <a class="item" href="https://github.com/An-Orchids-whisper" target="_blank" rel="noopener">
+          <span class="idx">02</span>
+          <h3>Raksha — <em>scam call detection</em></h3>
+          <span class="stack">Reads a live call transcript and flags digital-arrest and OTP fraud. React, Node, LLM with a pattern knowledge base.</span>
+          <span class="yr">2026</span>
+        </a>
+        <a class="item" href="https://github.com/An-Orchids-whisper" target="_blank" rel="noopener">
+          <span class="idx">03</span>
+          <h3>PrepAI — <em>mock interviews</em></h3>
+          <span class="stack">Reads your resume, generates questions, runs a voice interview in the browser with MediaPipe face checks.</span>
+          <span class="yr">2025</span>
+        </a>
+        <a class="item" href="https://placementpulse-placement-pulse.static.hf.space" target="_blank" rel="noopener">
+          <span class="idx">04</span>
+          <h3>Placement Pulse — <em>live tracker</em></h3>
+          <span class="stack">A placement tracker for an entire batch: companies, rounds, offers and a dashboard. Deployed and in use.</span>
+          <span class="yr">2026</span>
+        </a>
+        <a class="item" href="https://github.com/An-Orchids-whisper" target="_blank" rel="noopener">
+          <span class="idx">05</span>
+          <h3>Deadline Radar — <em>never miss a date</em></h3>
+          <span class="stack">Deadlines, eligibility and documents in one board, sorted by what bites first.</span>
+          <span class="yr">2026</span>
+        </a>
+        <a class="item" href="https://github.com/learning-unlimited/ESP-Website/pull/5150" target="_blank" rel="noopener">
+          <span class="idx">06</span>
+          <h3>ESP-Website — <em>open source</em></h3>
+          <span class="stack">Django platform managing large education programmes. Fixed a Content-Type bug in an API response; merged upstream.</span>
+          <span class="yr">2026</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="head mono"><b>03 — Contact</b><span>WhatsApp is fastest</span><span>Page 03 / 04</span></div>
+      <h2><span>Say</span><span>hello</span></h2>
+      <div class="cgrid">
+        <div>
+          <a href="https://wa.me/919718453751"><span>WhatsApp</span><span class="mono">+91 97184 53751</span></a>
+          <a href="mailto:imt_2023039@iiitm.ac.in"><span>Email</span><span class="mono">imt_2023039@iiitm.ac.in</span></a>
+        </div>
+        <div>
+          <a href="https://github.com/An-Orchids-whisper" target="_blank" rel="noopener"><span>GitHub</span><span class="mono">An-Orchids-whisper</span></a>
+          <a href="https://linkedin.com/in/kartik-pal-iiitm" target="_blank" rel="noopener"><span>LinkedIn</span><span class="mono">kartik-pal-iiitm</span></a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mono">
+      <span>Kartik Pal — Gwalior, India</span>
+      <span>Set in Archivo &amp; Instrument Serif</span>
+      <span>Page 04 / 04</span>
+    </footer>
+  </div>
+</main>
+
+<div class="bar">
+  <a class="primary" href="https://wa.me/919718453751">WhatsApp</a>
+  <a class="ghost" href="mailto:imt_2023039@iiitm.ac.in">Email</a>
+</div>
+
+<script>
+(function(){
+  var cur = document.getElementById('cur');
+  var ring = cur.querySelector('.ring');
+  var dot = cur.querySelector('.dot');
+  var x = innerWidth/2, y = innerHeight/2, rx = x, ry = y;
+  if (matchMedia('(hover:hover)').matches && innerWidth >= 900){
+    cur.classList.add('on');
+    addEventListener('pointermove', function(e){
+      x = e.clientX; y = e.clientY;
+      dot.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
+      var t = e.target.closest('a, .item, .price, h1');
+      ring.textContent = e.target.closest('a, .item') ? 'OPEN' : (t ? '' : '');
+    }, {passive:true});
+    (function loop(){
+      rx += (x - rx) * 0.16; ry += (y - ry) * 0.16;
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
+      requestAnimationFrame(loop);
+    })();
+  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el, i){ el.style.transitionDelay = (i*90)+'ms'; io.observe(el); });
+})();
+</script>
+</body>
+</html>
